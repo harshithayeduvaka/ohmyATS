@@ -18,6 +18,9 @@ describe("JD scoring and candidate-only customisation", () => {
   it("rejects a made-up CV citation", () => {
     expect(auditRequirements("Organised events.", "Python required.", [{ keyword: "Python", jdQuote: "Python required.", cvQuote: "Built Python models.", matchType: "semantic" }]).score).toBe(0);
   });
+  it("retains genuine evidence when a model mislabels semantic wording as exact", () => {
+    expect(auditRequirements("Prepared weekly campaign reports using Excel.", "Prepare weekly campaign reports required.", [{ keyword: "Prepare weekly campaign reports", jdQuote: "Prepare weekly campaign reports required.", cvQuote: "Prepared weekly campaign reports using Excel.", matchType: "exact" }]).score).toBe(75);
+  });
   it("weights required skills above preferred skills", () => {
     const result = auditRequirements("Used Excel for reporting.", "Python required. Excel preferred.", [
       { keyword: "Python", jdQuote: "Python required.", cvQuote: "", matchType: "missing" },

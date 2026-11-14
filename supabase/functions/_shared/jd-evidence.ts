@@ -32,6 +32,8 @@ export function auditRequirements(cv: string, jd: string, raw: unknown) {
     // Semantic equivalence is an AI judgement, but its cited evidence must exist in the CV.
     if (cvQuote && requested === "semantic") matchType = "semantic";
     if (cvQuote && requested === "transferable") matchType = "transferable";
+    // Models sometimes label a meaning-equivalent phrase "exact"; do not erase real evidence.
+    if (cvQuote && requested === "exact" && !containsTerm(cvQuote, keyword)) matchType = "semantic";
     if (literal && cvQuote && containsTerm(cvQuote, keyword) && requested === "exact") matchType = "exact";
     // A listed term is wording coverage, not proof of proficiency.
     const credit = matchType === "exact" ? 1 : matchType === "semantic" ? 0.75 : matchType === "transferable" ? 0.4 : literal ? 0.25 : 0;
