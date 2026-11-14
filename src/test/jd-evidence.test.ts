@@ -1,7 +1,13 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { auditRequirements, containsTerm, safeRewrites, applySafeRewrites, weightedOverall } from "../../supabase/functions/_shared/jd-evidence";
+import { parseCV } from "../../supabase/functions/_shared/ats-parser";
 
 describe("JD scoring and candidate-only customisation", () => {
+  it("does not mistake a pipe-separated contact line for a table", () => {
+    expect(parseCV("Paris | student@example.test | +33 6 12 34 56 78\nSkills\nExcel | Python | Tableau").formatting.hasTables).toBe(false);
+    expect(parseCV("A | B | C\nD | E | F\nG | H | I").formatting.hasTables).toBe(true);
+  });
   it("does not treat JavaScript as Java or C++ as C", () => {
     expect(containsTerm("JavaScript C++ C#", "Java")).toBe(false);
     expect(containsTerm("JavaScript C++ C#", "C")).toBe(false);
