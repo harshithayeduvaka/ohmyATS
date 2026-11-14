@@ -39,13 +39,13 @@ const EvidencePanel = ({ keywordBreakdown, documentHealth, optimizedRescan, orig
             </div>
             <div className="bg-muted/40 rounded p-3 border border-border/60">
               <div className="text-[10px] uppercase text-muted-foreground font-mono-tech tracking-wide mb-1">
-                Semantic match (AI)
+                Evidence-weighted JD match
               </div>
               <div className={`text-2xl font-bold ${scoreColor(keywordBreakdown.semanticScore)}`}>
                 {keywordBreakdown.semanticScore}%
               </div>
               <div className="text-[11px] text-muted-foreground mt-1">
-                Includes synonyms & transferable skills
+                Required criteria carry more weight; equivalent evidence receives partial credit
               </div>
             </div>
           </div>

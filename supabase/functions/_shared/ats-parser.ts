@@ -107,7 +107,9 @@ export function parseCV(text: string): ParsedCV {
     const t = l.trim();
     return t.length >= 8 && t.length <= 80 && t === t.toUpperCase() && /[A-Z]/.test(t) && !/^[^A-Za-z]+$/.test(t);
   }).length;
-  const hasTables = lines.some((l) => (l.match(/\|/g) ?? []).length >= 2) || lines.some((l) => /\t.*\t/.test(l));
+  // One pipe-separated contact/skills line is not evidence of a table.
+  const tableLikeRows = lines.filter((l) => (l.match(/\|/g) ?? []).length >= 2 && !/@|https?:|linkedin\.com/i.test(l));
+  const hasTables = tableLikeRows.length >= 3 || lines.filter((l) => /\t.*\t/.test(l)).length >= 3;
 
   // Action verbs
   const words = text.toLowerCase().split(/[^\p{L}]+/u);
@@ -120,7 +122,7 @@ export function parseCV(text: string): ParsedCV {
   if (!phone) atsHostileFlags.push("No phone detected");
   if (!sectionFlags.hasExperience) atsHostileFlags.push("No 'Experience' section header found");
   if (!sectionFlags.hasEducation) atsHostileFlags.push("No 'Education' section header found");
-  if (hasTables) atsHostileFlags.push("Tables/columns detected — many ATS parsers mis-order these");
+  if (hasTables) atsHostileFlags.push("Repeated column-like separators detected — check the extracted reading order");
   if (quantifiedRatio < 0.3 && bulletPoints > 5) atsHostileFlags.push(`Only ${(quantifiedRatio * 100).toFixed(0)}% of bullets contain metrics`);
   if (avgBulletLength > 30) atsHostileFlags.push(`Bullets average ${avgBulletLength.toFixed(0)} words — trim to ≤20`);
   if (allCapsLines > 3) atsHostileFlags.push(`${allCapsLines} ALL-CAPS lines — reduce for parseability`);
