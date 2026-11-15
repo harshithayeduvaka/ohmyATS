@@ -24,14 +24,6 @@ serve(async (req) => {
   if (!authHeader?.startsWith("Bearer ")) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   }
-  try {
-    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.45.0");
-    const supa = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!);
-    const { data: claims, error } = await supa.auth.getClaims(authHeader.replace("Bearer ", "").trim());
-    if (error || !claims?.claims) throw new Error("bad claims");
-  } catch {
-    return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-  }
 
   try {
     const { jd, cv, language } = await req.json();
