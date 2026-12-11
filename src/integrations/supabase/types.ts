@@ -34,6 +34,7 @@ export type Database = {
           user_id: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           ceo_email?: string | null
           ceo_linkedin?: string | null
@@ -98,6 +99,7 @@ export type Database = {
           user_id: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           applied_date?: string | null
           category?: string | null
@@ -157,6 +159,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cv_text: string
@@ -185,15 +188,16 @@ export type Database = {
           cv_text: string
           id: string
           jd_text: string
-          result: Json
+          result: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cv_text: string
           id?: string
           jd_text: string
-          result: Json
+          result: NonNullable<Json>
           user_id: string
         }
         Update: {
@@ -201,7 +205,7 @@ export type Database = {
           cv_text?: string
           id?: string
           jd_text?: string
-          result?: Json
+          result?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
