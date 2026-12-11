@@ -2,3 +2,4 @@
 
 - Keep JD evidence scoring and safe CV edit rules in the pure `_shared/jd-evidence.ts` module; production scoring, rescans and regression tests must share the same rules to avoid contradictory scores.
 - Treat job descriptions as requirement sources, never as evidence of candidate experience; optimised CVs apply validated edits to the original CV so unsupported job requirements cannot become candidate claims.
+- Initialise Google tracking once through `src/lib/analytics.ts` after explicit consent; expose only the validated public measurement ID through `analytics-config` so private credentials never reach the browser. GA4 enhanced history measurement handles navigation; do not also send manual route page views or configure the same GA tag in Tag Manager, to avoid duplicate counts.
